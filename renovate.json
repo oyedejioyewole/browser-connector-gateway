@@ -1,0 +1,17 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["config:recommended"],
+  "enabledManagers": ["dockerfile"],
+  "labels": ["dependencies"],
+  "packageRules": [
+    {
+      "matchDatasources": "docker",
+      "pinDigests": true
+    },
+    {
+      "automerge": true,
+      "matchDatasources": "docker",
+      "matchUpdateTypes": ["pin", "pinDigest", "digest"]
+    }
+  ]
+}
