@@ -1,4 +1,4 @@
-FROM oven/bun:slim AS build
+FROM oven/bun:slim@sha256:b780593f3e10918cbdaec3d5a08d52224b9198069a65eb47812085c2ec007643 AS build
 
 COPY package.json bun.lock ./
 RUN bun install --frozen-lockfile
