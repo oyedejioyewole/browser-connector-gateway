@@ -10,4 +10,4 @@ update-ca-certificates
 
 echo ""
 
-exec ./docker-entrypoint.sh "$@"
+exec ./scripts/docker-entrypoint.sh "$@"
