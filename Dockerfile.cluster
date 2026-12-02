@@ -1,4 +1,4 @@
-FROM ghcr.io/oyedejioyewole/browser-connector:edge@sha256:0d6e77cbd7e018fbb23a6abe2b755c0a8201b4d7ecf3b55e7bb3c13c39428e09
+FROM ghcr.io/oyedejioyewole/browser-connector:edge@sha256:05afb97e3e664c9c8cd07f80af0ed55315955cc7a2cd483018307b2f737cf1d8
 
 COPY ./docker/scripts/browser-connector-cluster.sh ./scripts/docker-entrypoint-override.sh
 
