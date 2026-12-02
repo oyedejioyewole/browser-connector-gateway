@@ -3,13 +3,12 @@ name: Docker
 on:
   push:
     # Publish semver tags as releases.
-    tags: ["v*.*.*"]
-    branches: [main]
+    tags: "v*.*.*"
+    branches: main
     # Applies to branch pushes only. GitHub skips path filters for tag pushes.
     paths:
       - Dockerfile.cluster
       - docker/scripts/browser-connector-cluster.sh
-  workflow_dispatch:
 
 env:
   REGISTRY: ghcr.io
@@ -18,8 +17,8 @@ env:
 
 jobs:
   build:
-    # Tag push (publishes) or manual run (no publish)
-    if: github.ref_type == 'tag' || github.event_name == 'workflow_dispatch'
+    # Tag push (publishes)
+    if: github.ref_type == 'tag'
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -93,8 +92,8 @@ jobs:
         run: echo "${TAGS}" | xargs -I {} cosign sign --yes {}@${DIGEST}
 
   build-cluster:
-    # Branch push (paths already filtered above) or manual run (no publish)
-    if: github.ref_type == 'branch' || github.event_name == 'workflow_dispatch'
+    # Branch push (paths already filtered above)
+    if: github.ref_type == 'branch'
     runs-on: ubuntu-latest
     permissions:
       contents: read
